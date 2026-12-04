@@ -63,6 +63,9 @@ def triangulate(A_pos, A_dir_deg, B_pos, B_dir_deg):
     return sub_getvectors(A_pos, directionA, B_pos, directionB)
 ##
 
+def toNumber(v):
+    return float(v)
+
 def format_string(target):
     split = None
     if "," in target:
@@ -70,13 +73,13 @@ def format_string(target):
     else:
         split = target.split()
     
-    X = int(split[0])
+    X = toNumber(split[0])
     Y = None
     
     if len(split) > 2:
-        Y = int(split[2])
+        Y = toNumber(split[2])
     else:
-        Y = int(split[1])
+        Y = toNumber(split[1])
         
     return {"X":X, "Y":Y}
 
@@ -85,7 +88,7 @@ def ask(id):
     string_direction = input(f"Direction for {id}: ").strip()
     
     pos = format_string(string_pos)
-    direction = int(string_direction)
+    direction = toNumber(string_direction)
     
     return [pos, direction]
 
@@ -106,7 +109,7 @@ def main():
     
     if cord_array:
         print(f"{visual} CALCULATED RESULT {visual}")
-        print(f"X: {int(cord_array[0])}, Z: {int(cord_array[1])}")
+        print(f"X: {toNumber(cord_array[0])}, Z: {toNumber(cord_array[1])}")
         input("[ EXIT:ENTER ]")
     else:
         input(f"{visual} Triangulaion Failed [ EXIT:ENTER ] {visual}")
